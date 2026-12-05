@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAYER VELG N BAN</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+}
+
+header {
+    background: #171717;
+    color: white;
+    padding: 25px 5%;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #ccc;
+}
+
+nav {
+    background: #292929;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #e5a900;
+}
+
+.hero {
+    background: #202020;
+    color: white;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 32px;
+}
+
+.hero button {
+    background: #e5a900;
+    border: none;
+    padding: 13px 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    padding: 30px 5%;
+}
+
+.filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+select, input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #eee;
+    margin-bottom: 12px;
+}
+
+.no-img {
+    width: 100%;
+    height: 190px;
+    border-radius: 6px;
+    background: #292929;
+    color: #e5a900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product h3 {
+    margin: 0 0 8px 0;
+}
+
+.product .spec {
+    font-size: 14px;
+    color: #555;
+    margin: 4px 0;
+}
+
+.product .price {
+    color: #b47d00;
+    font-weight: bold;
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+#adminPanel {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    margin-bottom: 35px;
+    border-top: 4px solid #e5a900;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.admin-grid input, .admin-grid select {
+    width: 100%;
+}
+
+.btn-primary {
+    background: #e5a900;
+    color: #171717;
+    border: none;
+    padding: 12px 22px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: #555;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+.btn-edit {
+    background: #292929;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.btn-delete {
+    background: #c0392b;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex: 1;
+}
+
+footer {
+    background: #171717;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PLAYER VELG N BAN</h1>
+    <p>Velg & Ban Berkualitas untuk Kendaraan Anda</p>
+</header>
+
+<nav>
+    <a href="#">Beranda</a>
+    <a href="#katalog">Katalog</a>
+    <a href="#kontak">Kontak</a>
+    <a href="javascript:void(0)" onclick="toggleAdmin()" id="navAdminBtn">Admin</a>
+</nav>
+
+<section class="hero">
+    <h2>TEMUKAN VELG IMPIAN ANDA</h2>
+    <p>Katalog velg dan ban berbagai ukuran</p>
+    <button onclick="document.getElementById('katalog').scrollIntoView()">
+        LIHAT KATALOG
+    </button>
+</section>
+
+<section class="container" id="katalog">
+    <div id="adminPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 style="margin:0;" id="formTitle">TAMBAH PRODUK BARU</h2>
+            <button type="button" class="btn-secondary" onclick="logoutAdmin()">Tutup Mode Admin</button>
+        </div>
+
+        <form id="formProduk" onsubmit="simpanProduk(event)">
+            <input type="hidden" id="editId">
+            <input type="hidden" id="existingImageUrl">
+
+            <div class="admin-grid">
+                <input type="text" id="inpModel" placeholder="Nama / Model (cth: HSR Boroko R16)" required>
+                <select id="inpRing" required>
+                    <option value="">Pilih Ring...</option>
+                    <option value="13">Ring 13</option>
+                    <option value="14">Ring 14</option>
+                    <option value="15">Ring 15</option>
+                    <option value="16">Ring 16</option>
+                    <option value="17">Ring 17</option>
+                    <option value="18">Ring 18</option>
+                    <option value="19">Ring 19</option>
+                    <option value="20">Ring 20</option>
+                </select>
+                <input type="text" id="inpPcd" placeholder="PCD / Ukuran Ban (cth: 4x100 atau 185/60)">
+                <input type="text" id="inpWidth" placeholder="Lebar / Width (cth: 7 atau 7/8.5)">
+                <input type="text" id="inpEt" placeholder="Offset / ET (cth: 42)">
+                <input type="text" id="inpColor" placeholder="Warna (cth: Bronze / Black)">
+                <input type="number" id="inpPrice" placeholder="Harga Rp (angka saja, cth: 5500000)" required>
+                <input type="number" id="inpStock" placeholder="Stok (cth: 1)" value="1">
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <input type="text" id="inpDesc" placeholder="Keterangan tambahan (opsional)" style="width:100%;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display:block; margin-bottom:6px; font-weight:bold;">Foto Velg / Ban:</label>
+                <input type="file" id="inpFoto" accept="image/*" style="width:100%; background:#fafafa;">
+                <small id="fotoNote" style="color:#666;"></small>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btnSimpan">SIMPAN KE KATALOG ONLINE</button>
+            <button type="button" class="btn-secondary" id="btnBatalEdit" style="display:none;" onclick="resetForm()">Batal Edit</button>
+        </form>
+    </div>
+
+    <h2>KATALOG PRODUK</h2>
+
+    <div class="filter">
+        <select id="ring" onchange="filterProduk()">
+            <option value="">Semua Ring</option>
+            <option value="13">Ring 13</option>
+            <option value="14">Ring 14</option>
+            <option value="15">Ring 15</option>
+            <option value="16">Ring 16</option>
+            <option value="17">Ring 17</option>
+            <option value="18">Ring 18</option>
+            <option value="19">Ring 19</option>
+            <option value="20">Ring 20</option>
+        </select>
+
+        <input id="cari"
+            placeholder="Cari model velg atau ban..."
+            oninput="filterProduk()">
+    </div>
+
+    <div class="products" id="daftarProduk">
+        <p>Memuat katalog produk dari server...</p>
+ <script>
+const SUPABASE_URL = "https:/" + "/ulviyfmwfozhptbynymn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fAbKTPrH5lk5N7S8qb0mhQ_6Vgi7s89";
+const BUCKET_NAME = "produk-player";
+const PASSWORD_ADMIN = "player123";
+
+let db = null;
+let produk = [];
+let isAdmin = false;
+
+const sdk = document.createElement("script");
+sdk.src = "https:/" + "/cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+sdk.onload = function() {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    muatProduk();
+};
+document.head.appendChild(sdk);
+
+async function muatProduk() {
+    const wadah = document.getElementById("daftarProduk");
+    wadah.textContent = "Memuat katalog produk...";
+    const res = await db.from("products").select("*").order("created_at", { ascending: false });
+    if (res.error) {
+        wadah.textContent = "Error: " + res.error.message;
+        return;
+    }
+    produk = res.data || [];
+    filterProduk();
+}
+
+function filterProduk() {
+    const ring = document.getElementById("ring").value;
+    const cari = document.getElementById("cari").value.toLowerCase();
+    const hasil = produk.filter(function(p) {
+        return (!ring || String(p.ring) === ring) &&
+            ((p.model && p.model.toLowerCase().includes(cari)) ||
+             (p.pcd && p.pcd.toLowerCase().includes(cari)));
+    });
+
+    const wadah = document.getElementById("daftarProduk");
+    wadah.innerHTML = "";
+    if (!hasil.length) {
+        wadah.textContent = "Produk belum tersedia.";
+        return;
+    }
+
+    hasil.forEach(function(p) {
+        const card = document.createElement("div");
+        card.className = "product";
+        const img = document.createElement("img");
+        img.src = p.image_url || "";
+        img.alt = p.model || "";
+        if (!p.image_url) img.style.display = "none";
+
+        const h3 = document.createElement("h3");
+        h3.textContent = p.model || "";
+
+        const spec = document.createElement("p");
+        spec.className = "spec";
+        spec.textContent = ["Ring " + (p.ring || "-"), p.pcd ? "PCD " + p.pcd : "", p.color || ""].filter(Boolean).join(" | ");
+
+        const price = document.createElement("p");
+        price.className = "price";
+        price.textContent = "Rp " + Number(p.price || 0).toLocaleString("id-ID");
+
+        card.append(img, h3, spec, price);
+
+        if (isAdmin) {
+            const act = document.createElement("div");
+            act.className = "admin-actions";
+            const bEdit = document.createElement("button");
+            bEdit.className = "btn-edit";
+            bEdit.textContent = "Edit";
+            bEdit.onclick = function() { mulaiEdit(p.id); };
+
+            const bDel = document.createElement("button");
+            bDel.className = "btn-delete";
+            bDel.textContent = "Hapus";
+            bDel.onclick = function() { hapusProduk(p.id); };
+
+            act.append(bEdit, bDel);
+            card.appendChild(act);
+        }
+        wadah.appendChild(card);
+    });
+}
+
+function toggleAdmin() {
+    if (isAdmin) return;
+    const sandi = prompt("Masukkan Password Admin:");
+    if (sandi === PASSWORD_ADMIN) {
+        isAdmin = true;
+        document.getElementById("adminPanel").style.display = "block";
+        document.getElementById("navAdminBtn").textContent = "Admin (Aktif)";
+        filterProduk();
+    } else if (sandi !== null) {
+        alert("Password salah!");
+    }
+}
+
+function logoutAdmin() {
+    isAdmin = false;
+    resetForm();
+    document.getElementById("adminPanel").style.display = "none";
+    document.getElementById("navAdminBtn").textContent = "Admin";
+    filterProduk();
+}
+
+async function simpanProduk(e) {
+    e.preventDefault();
+    const btn = document.getElementById("btnSimpan");
+    btn.disabled = true;
+    btn.textContent = "Menyimpan...";
+    try {
+        const editId = document.getElementById("editId").value;
+        let imageUrl = document.getElementById("existingImageUrl").value;
+        const fileInput = document.getElementById("inpFoto");
+
+        if (fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            const namaFile = "produk_" + Date.now() + "." + file.name.split(".").pop();
+            const up = await db.storage.from(BUCKET_NAME).upload(namaFile, file);
+            if (up.error) throw up.error;
+            imageUrl = db.storage.from(BUCKET_NAME).getPublicUrl(namaFile).data.publicUrl;
+        }
+
+        const payload = {
+            model: document.getElementById("inpModel").value.trim(),
+            ring: Number(document.getElementById("inpRing").value),
+            pcd: document.getElementById("inpPcd").value.trim(),
+            width: document.getElementById("inpWidth").value.trim(),
+            et: document.getElementById("inpEt").value.trim(),
+            color: document.getElementById("inpColor").value.trim(),
+            price: Number(document.getElementById("inpPrice").value),
+            stock: Number(document.getElementById("inpStock").value || 1),
+            description: document.getElementById("inpDesc").value.trim(),
+            image_url: imageUrl
+        };
+
+        const res = editId
+            ? await db.from("products").update(payload).eq("id", editId)
+            : await db.from("products").insert([payload]);
+        if (res.error) throw res.error;
+
+        alert("Berhasil disimpan!");
+        resetForm();
+        await muatProduk();
+    } catch (err) {
+        alert("Gagal: " + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "SIMPAN KE KATALOG ONLINE";
+    }
+}
+
+function mulaiEdit(id) {
+    const item = produk.find(function(p) { return p.id === id; });
+    if (!item) return;
+    document.getElementById("formTitle").textContent = "EDIT PRODUK: " + item.model;
+    document.getElementById("editId").value = item.id;
+    document.getElementById("existingImageUrl").value = item.image_url || "";
+    document.getElementById("inpModel").value = item.model || "";
+    document.getElementById("inpRing").value = item.ring || "";
+    document.getElementById("inpPcd").value = item.pcd || "";
+    document.getElementById("inpWidth").value = item.width || "";
+    document.getElementById("inpEt").value = item.et || "";
+    document.getElementById("inpColor").value = item.color || "";
+    document.getElementById("inpPrice").value = item.price || "";
+    document.getElementById("inpStock").value = item.stock || 1;
+    document.getElementById("inpDesc").value = item.description || "";
+    document.getElementById("btnSimpan").textContent = "UPDATE PRODUK";
+    document.getElementById("btnBatalEdit").style.display = "inline-block";
+    document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+}
+
+function resetForm() {
+    document.getElementById("formProduk").reset();
+    document.getElementById("formTitle").textContent = "TAMBAH PRODUK BARU";
+    document.getElementById("editId").value = "";
+    document.getElementById("existingImageUrl").value = "";
+    document.getElementById("btnSimpan").textContent = "SIMPAN KE KATALOG ONLINE";
+    document.getElementById("btnBatalEdit").style.display = "none";
+}
+
+async function hapusProduk(id) {
+    if (!confirm("Hapus produk ini?")) return;
+    const res = await db.from("products").delete().eq("id", id);
+    if (res.error) alert("Gagal hapus: " + res.error.message);
+    else await muatProduk();
+}
+</script>
+</body>
+</html>
